@@ -145,6 +145,8 @@
 
     <p><strong>Your email address.</strong> Used to sign you in and to send you sign-in codes. Nothing else is sent to it, and other members never see it.</p>
 
+    <p><strong>Signing in with Apple or Google.</strong> If you sign in with Apple or Google, they confirm who you are and give Groopy your email address and, if you allow it, your name, which is only offered as a starting display name. Apple lets you hide your real email address behind a relay address. If you use Apple, Groopy also keeps a token from Apple so it can tell Apple to remove the link when you delete your account. Nothing is ever posted to your Apple or Google account.</p>
+
     <p><strong>Your name and profile photo.</strong> The name you choose, and a photo if you add one, are shown to people who share a club with you. Nobody else can see them.</p>
 
     <p><strong>What you write and add to a club.</strong> Reviews and scores, board posts, polls and your votes in them, recommendations and your answers to them, replies, discussion messages, emoji reactions, and the reviews, discussions and groups you add. These are visible to the members of that club and to nobody else.</p>
@@ -163,7 +165,7 @@
 
     <p><strong>Error reports.</strong> When the server refuses a change you make, or a change fails to save, the app sends a short report: what it was trying to do, the error message, the app version and build, the iOS version and your phone's model, tied to your account. Only Cave Dweller Studio sees these, they are used only to fix problems, and they are deleted after 90 days.</p>
 
-    <p><strong>Settings kept on your phone.</strong> Reading settings, which reviews you have read, your theme, your app icon choice and the order of your clubs stay on your device and are not uploaded.</p>
+    <p><strong>Settings kept on your phone.</strong> Reading settings, which reviews you have read, your theme, your app icon choice, the order of your clubs and when you last opened each one stay on your device and are not uploaded.</p>
 
     <div class="callout">
       <p>Groopy has no advertising, no analytics and no tracking. Nothing is sold, and nothing is shared with anyone for their own purposes.</p>
@@ -181,8 +183,8 @@
       <li><strong>Resend</strong> sends sign-in emails. It sees your email address.</li>
       <li><strong>TMDB (The Movie Database)</strong> answers film and TV lookups.</li>
       <li><strong>IGDB</strong>, run by Twitch, answers video game lookups.</li>
-      <li><strong>Google Books</strong>, run by Google, answers book lookups.</li>
-      <li><strong>Apple</strong> delivers phone alerts through its push service. It sees your phone's push token and the text of each alert.</li>
+      <li><strong>Google</strong> answers book lookups through Google Books, and confirms who you are if you sign in with Google.</li>
+      <li><strong>Apple</strong> delivers phone alerts through its push service, and confirms who you are if you sign in with Apple. It sees your phone's push token and the text of each alert.</li>
     </ul>
 
     <p>When you search for a title, the app sends your search to our own server on Supabase, which asks TMDB, IGDB or Google Books and passes the answer back. They see what was searched for, but never your device's network address, your name or anything else about you. Book covers are fetched the same way. If you tap View on Google Books, your browser opens Google's own page and Google's privacy policy applies there.</p>
@@ -203,7 +205,7 @@
 
     <p>Go to Me, then Delete my account, inside the app.</p>
 
-    <p>This removes your account, your profile photo, your membership of every club, your name, your emoji reactions, your poll votes and answers to recommendations, any role requests you made, your alert settings, the push tokens for your phones, and your other settings. Reviews and posts you wrote stay in their clubs without your name on them, so other members do not lose their club's history. A club where you were the only member is deleted with you.</p>
+    <p>This removes your account, your profile photo, your membership of every club, your name, your emoji reactions, your poll votes and answers to recommendations, any role requests you made, your alert settings, the push tokens for your phones, and your other settings. If you signed in with Apple, Groopy also tells Apple to remove its link to your account. Reviews and posts you wrote stay in their clubs without your name on them, so other members do not lose their club's history. A club where you were the only member is deleted with you.</p>
 
     <p>If you would rather everything you wrote was removed as well, write to the address below and ask.</p>
 
