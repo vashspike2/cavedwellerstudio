@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Groopy Support | Cave Dweller Studios</title>
+  <meta name="description" content="Help with the Groopy app, and how to reach us.">
+  <meta name="theme-color" content="#2B2420">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #2B2420;
+      --stone-deep: #1F1916;
+      --bone: #EADFC8;
+      --bone-dim: #B8AA92;
+      --ochre-red: #A8432A;
+      --ochre-yellow: #D8A24A;
+      --charcoal: #4A3F37;
+      --font: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+      --gutter: clamp(1rem, 5vw, 4rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--bone);
+      background-color: var(--stone);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse 60% 45% at 18% 12%, rgba(0,0,0,.22), transparent 70%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--ochre-yellow); text-underline-offset: .2em; }
+    a:hover { color: #E6B460; }
+
+    :focus-visible {
+      outline: 3px solid var(--ochre-yellow);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: var(--gutter);
+    }
+    .wordmark {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -.01em;
+      color: var(--bone);
+      text-decoration: none;
+    }
+    .header-link { font-size: 1rem; color: var(--bone-dim); }
+    .header-link:hover { color: var(--bone); }
+
+    main {
+      max-width: calc(42rem + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: clamp(1rem, 6vw, 4rem) var(--gutter) clamp(4rem, 10vw, 7rem);
+    }
+
+    h1 {
+      margin: 0 0 .75rem;
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      line-height: .95;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-variation-settings: 'opsz' 96, 'wdth' 80;
+      text-wrap: balance;
+    }
+
+    .updated {
+      margin: 0 0 2.5rem;
+      color: var(--bone-dim);
+      font-size: 1rem;
+    }
+
+    .intro {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      margin: 0 0 1rem;
+    }
+
+    h2 {
+      margin: 3rem 0 1rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--charcoal);
+      font-size: 1.6rem;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      font-variation-settings: 'opsz' 48, 'wdth' 85;
+    }
+
+    p { margin: 0 0 1rem; }
+    strong { color: var(--bone); font-weight: 700; }
+
+    ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: .5rem; }
+    li::marker { color: var(--ochre-red); }
+
+    .callout {
+      margin: 1.5rem 0;
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--ochre-yellow);
+      background: rgba(216, 162, 74, .08);
+      border-radius: 0 10px 10px 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+
+    .site-footer {
+      background: var(--stone-deep);
+      border-top: 1px solid var(--charcoal);
+      padding: 2rem var(--gutter);
+      font-size: .95rem;
+      color: var(--bone-dim);
+    }
+    .site-footer p { max-width: 72rem; margin: 0 auto; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-header" aria-label="Main">
+    <a class="wordmark" href="../../">Cave Dweller Studios</a>
+    <a class="header-link" href="../../">Back to home</a>
+  </nav>
+
+  <main>
+    <h1>Groopy Support</h1>
+    <p class="updated">Last updated: 16 December 2026</p>
+
+    <p class="intro">Groopy is a private club app for groups of friends who review films, shows, books and games together. If something isn't working, or you have a question, we're happy to help.</p>
+
+    <div class="callout">
+      <p><strong>Email us:</strong> <a href="mailto:support@cavedwellerstudio.net">support@cavedwellerstudio.net</a></p>
+      <p>Tell us what you were doing, what happened, and the phone you're using. A screenshot helps. We read every message.</p>
+    </div>
+
+    <h2>Signing in</h2>
+    <p>You can sign in with Apple, with Google, or with your email address. With email, Groopy sends a six digit code from Groopy@cavedwellerstudio.net. If it doesn't arrive within a few minutes, check your spam or junk folder, then ask for a new code.</p>
+    <p>Signing in with Apple and with Google using the same email address gives you one account. If you chose Hide My Email when signing in with Apple, that makes a separate account.</p>
+
+    <h2>Joining or starting a club</h2>
+    <p>Clubs are private, so you join with an invite code from someone already in the club. On the Clubs screen, tap +, then Join with a code, and type it in. Codes run out after a while, so if yours doesn't work, ask for a new one.</p>
+    <p>To start your own club, tap + on the Clubs screen, then Create a club, and pick what kind of club it is. You can change everything later in Club settings.</p>
+
+    <h2>Alerts aren't arriving</h2>
+    <ul>
+      <li>Check that alerts are allowed for Groopy in the iPhone's Settings app, under Notifications.</li>
+      <li>In Groopy, open Me, then Notifications &amp; Alerts, and check the switches for what you want to hear about.</li>
+      <li>You're never alerted about your own posts, so test with a friend, or tap Send a Test Alert at the bottom of Notifications &amp; Alerts.</li>
+    </ul>
+
+    <h2>Reporting and blocking</h2>
+    <p>Press and hold a review, post or reply to report it or to block the person who wrote it. An event can be reported from the ... menu on its page. Every report is looked at within 24 hours, and anything that breaks the rules is removed. Blocking hides everything that person writes from you, and they aren't told.</p>
+
+    <h2>Deleting your account</h2>
+    <p>Open Me and tap Delete my account at the bottom. Your account and your place in every club are removed for good. What you wrote stays in its clubs without your name on it. If you signed in with Apple, Groopy's link to your Apple ID is removed too.</p>
+
+    <h2>More</h2>
+    <p>Read the <a href="../terms/">Terms of Use</a> and the <a href="../privacy/">privacy policy</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Cave Dweller Studios · <a href="../privacy/">Groopy privacy policy</a> · <a href="../terms/">Groopy terms of use</a></p>
+  </footer>
+
+</body>
+</html>
