@@ -137,7 +137,7 @@
 
   <main>
     <h1>Groopy privacy policy</h1>
-    <p class="updated">Last updated: 24 November 2026</p>
+    <p class="updated">Last updated: 15 December 2026</p>
 
     <p class="intro">Groopy is made by Cave Dweller Studio. This explains what the app knows about you, who can see it, where it is kept, and how to get rid of it.</p>
 
@@ -153,9 +153,15 @@
 
     <p><strong>Role requests.</strong> If you ask for a higher role in a club, the request and any note you add are shown to that club's admins.</p>
 
-    <p><strong>Who you block, and anything you report.</strong> Your block list is private to you. A report includes what you reported, why, and that you reported it, and is read only by Cave Dweller Studio.</p>
+    <p><strong>Your agreement to the community rules.</strong> When you agree to the community rules and Terms of Use, the app records which version you agreed to and when.</p>
 
-    <p><strong>Settings kept on your phone.</strong> Reading settings, which reviews you have read, your alert choices and your app icon choice stay on your device and are not uploaded.</p>
+    <p><strong>Phone alerts.</strong> If you allow alerts, your phone gives Groopy a push token, an address Apple uses to deliver alerts to that phone. Groopy keeps it with your account, along with whether it came from a test build and your phone's time zone, so reminders arrive at a sensible hour. Your alert choices, such as which kinds of alerts you want and which clubs you have muted, are saved to your account so the server knows what to send, and a count of alerts you have not seen yet sets the badge on the app icon. An alert says who posted and where, never what a review says.</p>
+
+    <p><strong>Who you block, and anything you report.</strong> Your block list is private to you. A report keeps what you reported, a copy of it (who wrote it and up to its first 600 characters), the reason, any note you add, and that you made it. The admins and moderators of that club see the report but never who made it. Cave Dweller Studio sees every report, including who made it. A report also records who dealt with it, what they did and when, and your inbox tells you for 30 days once yours has been dealt with.</p>
+
+    <p><strong>If something breaks the rules.</strong> Text you post is checked against a list of blocked words before it is saved, on your phone and on our server, and nothing is sent anywhere else to do this. If an account is suspended, the date and who suspended it are recorded with the account.</p>
+
+    <p><strong>Settings kept on your phone.</strong> Reading settings, which reviews you have read, your theme, your app icon choice and the order of your clubs stay on your device and are not uploaded.</p>
 
     <div class="callout">
       <p>Groopy has no advertising, no analytics and no tracking. Nothing is sold, and nothing is shared with anyone for their own purposes.</p>
@@ -167,13 +173,14 @@
 
     <p>A copy is kept on your device so screens open without waiting on the network. The shared copy lives in a Postgres database and private file storage hosted by Supabase in the United States. Photos are stored privately: only members of the club a photo belongs to can see it, and only people who share a club with you can see your profile photo.</p>
 
-    <p>Five other companies are involved, and only these five:</p>
+    <p>Six other companies are involved, and only these six:</p>
     <ul>
-      <li><strong>Supabase</strong> hosts the database, the sign-in service, stored photos and the server that runs title lookups.</li>
+      <li><strong>Supabase</strong> hosts the database, the sign-in service, stored photos and the server that runs title lookups and sends phone alerts.</li>
       <li><strong>Resend</strong> sends sign-in emails. It sees your email address.</li>
       <li><strong>TMDB (The Movie Database)</strong> answers film and TV lookups.</li>
       <li><strong>IGDB</strong>, run by Twitch, answers video game lookups.</li>
       <li><strong>Google Books</strong>, run by Google, answers book lookups.</li>
+      <li><strong>Apple</strong> delivers phone alerts through its push service. It sees your phone's push token and the text of each alert.</li>
     </ul>
 
     <p>When you search for a title, the app sends your search to our own server on Supabase, which asks TMDB, IGDB or Google Books and passes the answer back. They see what was searched for, but never your device's network address, your name or anything else about you. Book covers are fetched the same way. If you tap View on Google Books, your browser opens Google's own page and Google's privacy policy applies there.</p>
@@ -184,6 +191,8 @@
     <ul>
       <li>Replacing or removing your profile photo deletes the old one from storage.</li>
       <li>Removing a photo from a post, or deleting a post, deletes its photos.</li>
+      <li>Signing out removes that phone's push token, and so does Apple telling us the app is no longer on it.</li>
+      <li>Reports, and the record of what was done about them, are kept so a problem can be followed up. If you delete your account, reports you made stay without your name.</li>
       <li>Deleting a club deletes the club, everything written in it, and its photos.</li>
     </ul>
 
@@ -191,7 +200,7 @@
 
     <p>Go to Me, then Delete my account, inside the app.</p>
 
-    <p>This removes your account, your profile photo, your membership of every club, your name, your emoji reactions, your poll votes and answers to recommendations, any role requests you made, and your settings. Reviews and posts you wrote stay in their clubs without your name on them, so other members do not lose their club's history. A club where you were the only member is deleted with you.</p>
+    <p>This removes your account, your profile photo, your membership of every club, your name, your emoji reactions, your poll votes and answers to recommendations, any role requests you made, your alert settings, the push tokens for your phones, and your other settings. Reviews and posts you wrote stay in their clubs without your name on them, so other members do not lose their club's history. A club where you were the only member is deleted with you.</p>
 
     <p>If you would rather everything you wrote was removed as well, write to the address below and ask.</p>
 
