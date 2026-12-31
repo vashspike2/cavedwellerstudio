@@ -11,12 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.remove('no-js');</script>
   <style>
-    @property --r {
-      syntax: '<length>';
-      inherits: true;
-      initial-value: 0px;
-    }
-
     :root {
       --stone: #2B2420;
       --stone-deep: #1F1916;
@@ -42,12 +36,8 @@
       line-height: 1.55;
       color: var(--bone);
       background-color: var(--stone);
-      /* Stone grain: fine speckle plus a soft mottled layer */
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse 60% 45% at 18% 22%, rgba(0,0,0,.22), transparent 70%),
-        radial-gradient(ellipse 50% 40% at 85% 60%, rgba(0,0,0,.18), transparent 70%),
-        radial-gradient(ellipse 70% 35% at 40% 85%, rgba(255,240,210,.035), transparent 70%);
+      background-image: url("assets/cave/stone.webp");
+      background-size: 760px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -70,10 +60,6 @@
     /* ---------- Hero: the cave wall ---------- */
 
     .hero {
-      --x: 70%;
-      --y: 38%;
-      --r: 0px;
-      --torch: min(340px, 72vw);
       position: relative;
       isolation: isolate;
       min-height: 100svh;
@@ -81,37 +67,44 @@
       grid-template-rows: auto 1fr;
       padding: var(--gutter);
       overflow: hidden;
+      background: #15100d url("assets/cave/hero.webp") 50% 50% / cover no-repeat;
+      text-shadow: 0 1px 14px rgba(15, 10, 7, .75);
     }
+    @media (max-aspect-ratio: 4/5) {
+      .hero { background-image: url("assets/cave/hero-tall.webp"); }
+    }
+    .hero .button { text-shadow: none; }
+    .hero .header-link { color: var(--bone); }
 
-    .hero.lit,
-    .no-js .hero { --r: var(--torch); }
-
-    .hero.lit { transition: --r 1.4s cubic-bezier(.2, .7, .2, 1); }
-
-    .wall-art {
+    /* The torch-lit wall. It fades in over the still picture above. */
+    .wall {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: -2;
-      -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,.65) 45%, rgba(0,0,0,.1) 100%);
-              mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,.65) 45%, rgba(0,0,0,.1) 100%);
+      opacity: 0;
+      transition: opacity .9s ease;
     }
+    .wall.lit { opacity: 1; }
 
-    @media (max-width: 40rem) {
-      .wall-art .figure { display: none; }
-    }
-
-    .torch {
+    /* Keeps the words readable, and melts the wall into the page below */
+    .shade {
       position: absolute;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(circle calc(var(--r) * 1.7) at var(--x) var(--y),
-        rgba(216, 162, 74, .20) 0%,
-        rgba(168, 67, 42, .08) 45%,
-        transparent 72%);
-      mix-blend-mode: screen;
+      background:
+        linear-gradient(to bottom, rgba(18, 12, 9, .6), transparent 16%),
+        linear-gradient(to bottom, transparent 82%, rgba(28, 22, 18, .85) 97%, #1f1916 100%),
+        radial-gradient(ellipse 62% 75% at 12% 68%, rgba(18, 12, 9, .74), rgba(18, 12, 9, .5) 48%, transparent 100%);
+    }
+    @media (max-aspect-ratio: 4/5) {
+      .shade {
+        background:
+          linear-gradient(to bottom, transparent 90%, #1f1916 100%),
+          linear-gradient(to bottom, rgba(18, 12, 9, .6), transparent 14%, transparent 34%, rgba(18, 12, 9, .7) 52%);
+      }
     }
 
     .site-header {
@@ -194,6 +187,8 @@
     .no-js .torch-hint { display: none; }
 
     /* ---------- What we're making ---------- */
+
+    main { background: linear-gradient(to bottom, #1f1916, transparent 18rem); }
 
     .work {
       max-width: calc(72rem + 2 * var(--gutter));
@@ -285,14 +280,18 @@
       align-items: center;
       gap: 1.25rem 2.5rem;
     }
-    .tally svg { width: 190px; height: 90px; flex: none; }
+    .tally img { width: 190px; height: 90px; flex: none; }
     .tally p { margin: 0; color: var(--bone-dim); max-width: 28rem; }
 
     /* ---------- Notify ---------- */
 
     .notify {
-      background: var(--stone-deep);
+      background:
+        radial-gradient(ellipse 70% 90% at 78% 110%, rgba(216, 120, 50, .16), transparent 70%),
+        linear-gradient(rgba(20, 15, 12, .62), rgba(20, 15, 12, .72)),
+        url("assets/cave/stone.webp") 0 0 / 760px;
       padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+      box-shadow: inset 0 26px 40px -26px rgba(0, 0, 0, .8);
     }
 
     .notify-inner {
@@ -373,100 +372,15 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero.lit { transition: none; }
+      .wall { transition: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Shared SVG filters -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
-      </filter>
-    </defs>
-  </svg>
-
   <header class="hero" id="top">
-    <!-- Cave paintings, revealed by the torch -->
-    <svg class="wall-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="spray">
-          <stop offset="0" stop-color="#A8432A" stop-opacity=".95"/>
-          <stop offset=".55" stop-color="#A8432A" stop-opacity=".7"/>
-          <stop offset="1" stop-color="#A8432A" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="2" result="t"/>
-          <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="a"/>
-          <feComposite in="SourceGraphic" in2="a" operator="in"/>
-        </filter>
-        <g id="hand">
-          <ellipse cx="0" cy="18" rx="36" ry="42"/>
-          <rect x="-8" y="-96" width="17" height="82" rx="8.5" transform="rotate(-2)"/>
-          <rect x="-33" y="-84" width="16" height="74" rx="8" transform="rotate(-10)"/>
-          <rect x="16" y="-86" width="16" height="74" rx="8" transform="rotate(8)"/>
-          <rect x="34" y="-60" width="14" height="58" rx="7" transform="rotate(18)"/>
-          <rect x="-62" y="-22" width="17" height="60" rx="8.5" transform="rotate(-48 -54 30)"/>
-          <rect x="-27" y="38" width="54" height="95" rx="12"/>
-        </g>
-        <mask id="handMask" maskUnits="userSpaceOnUse" x="-140" y="-140" width="280" height="280">
-          <rect x="-140" y="-140" width="280" height="280" fill="#fff"/>
-          <use href="#hand" fill="#000"/>
-        </mask>
-      </defs>
-
-      <!-- Hand stencils -->
-      <g transform="translate(150 300) rotate(-14)">
-        <circle r="128" fill="url(#spray)" filter="url(#grain)" mask="url(#handMask)"/>
-      </g>
-      <g transform="translate(620 170) rotate(5) scale(.9)">
-        <circle r="128" fill="url(#spray)" filter="url(#grain)" mask="url(#handMask)"/>
-      </g>
-      <g transform="translate(1060 610) rotate(16) scale(1.05)">
-        <circle r="128" fill="url(#spray)" filter="url(#grain)" mask="url(#handMask)"/>
-      </g>
-
-      <!-- Sun spiral -->
-      <g transform="translate(360 150)" fill="none" stroke="#D8A24A" stroke-width="7" stroke-linecap="round" filter="url(#rough)">
-        <path d="M0 0 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a18 18 0 0 1 36 0 a24 24 0 0 1 -48 0 a30 30 0 0 1 60 0 a36 36 0 0 1 -72 0"/>
-      </g>
-
-      <!-- A phone, painted like everything else on the wall -->
-      <g transform="translate(860 170) rotate(-7)" filter="url(#rough)">
-        <rect x="0" y="0" width="118" height="200" rx="20" fill="none" stroke="#A8432A" stroke-width="8"/>
-        <rect x="22" y="34" width="26" height="26" rx="6" fill="#D8A24A"/>
-        <rect x="70" y="34" width="26" height="26" rx="6" fill="none" stroke="#A8432A" stroke-width="5"/>
-        <rect x="22" y="80" width="26" height="26" rx="6" fill="none" stroke="#A8432A" stroke-width="5"/>
-        <rect x="70" y="80" width="26" height="26" rx="6" fill="none" stroke="#A8432A" stroke-width="5"/>
-        <line x1="44" y1="176" x2="74" y2="176" stroke="#A8432A" stroke-width="6" stroke-linecap="round"/>
-      </g>
-
-      <!-- Figure pointing at the phone -->
-      <g class="figure" transform="translate(770 440)" fill="none" stroke="#A8432A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
-        <circle cx="0" cy="-62" r="15" fill="#A8432A"/>
-        <path d="M0 -44 L4 30"/>
-        <path d="M2 -24 L44 -66 L60 -96"/>
-        <path d="M2 -20 L-30 6"/>
-        <path d="M4 30 L-20 84"/>
-        <path d="M4 30 L28 82"/>
-      </g>
-
-      <!-- Dot rows and tally marks -->
-      <g fill="#A8432A" filter="url(#rough)">
-        <circle cx="470" cy="660" r="8"/><circle cx="505" cy="652" r="8"/><circle cx="540" cy="660" r="8"/>
-        <circle cx="575" cy="652" r="8"/><circle cx="610" cy="660" r="8"/><circle cx="645" cy="652" r="8"/>
-        <circle cx="680" cy="660" r="8"/>
-      </g>
-      <g stroke="#D8A24A" stroke-width="7" stroke-linecap="round" filter="url(#rough)">
-        <line x1="420" y1="420" x2="424" y2="500"/>
-        <line x1="445" y1="418" x2="447" y2="502"/>
-        <line x1="470" y1="421" x2="472" y2="499"/>
-      </g>
-    </svg>
-    <div class="torch" aria-hidden="true"></div>
+    <canvas class="wall" aria-hidden="true"></canvas>
+    <div class="shade" aria-hidden="true"></div>
 
     <nav class="site-header" aria-label="Main">
       <a class="wordmark" href="#top">Cave Dweller Studio</a>
@@ -518,17 +432,7 @@
       </div>
 
       <div class="tally">
-        <svg viewBox="0 0 190 90" role="img" aria-label="One tally mark finished, one in progress, three more waiting">
-          <g stroke-width="9" stroke-linecap="round" filter="url(#rough)">
-            <line x1="20" y1="12" x2="23" y2="78" stroke="#D8A24A"/>
-            <line x1="57" y1="10" x2="59" y2="80" stroke="#D8A24A" opacity=".5"/>
-            <g stroke="#B8AA92" opacity=".28" stroke-dasharray="2 14">
-              <line x1="94" y1="13" x2="95" y2="77"/>
-              <line x1="131" y1="11" x2="133" y2="79"/>
-              <line x1="168" y1="12" x2="169" y2="78"/>
-            </g>
-          </g>
-        </svg>
+        <img src="assets/cave/tally.webp" width="190" height="90" alt="One tally mark finished, one in progress, three more waiting" loading="lazy">
         <p>One done, one in progress. Plenty of wall left for the next ones.</p>
       </div>
     </section>
@@ -578,27 +482,175 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    /* ---------- Torch ---------- */
+    /* ---------- Torch ----------
+       Lights a photo-like rock wall with WebGL. relief.webp holds the
+       shape of the stone, so bumps and cracks cast shadows as the torch
+       moves. Without WebGL the still picture in the CSS stays. */
     (function () {
       const hero = document.querySelector('.hero');
-      let frame = null;
+      const canvas = hero.querySelector('.wall');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+      if (!gl) return;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-      function moveTo(clientX, clientY) {
-        const rect = hero.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-        if (frame) cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => {
-          hero.style.setProperty('--x', x + 'px');
-          hero.style.setProperty('--y', y + 'px');
+      const VERT = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
+      const FRAG = `
+        precision highp float;
+        uniform sampler2D wall, relief, grain;
+        uniform vec2 size, scale, shift, torch;
+        uniform float power, spread;
+        const vec2 WALL = vec2(1920., 1200.);
+        void main() {
+          vec2 px = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+          vec2 uv = px / size * scale + shift;
+          vec2 at = uv * WALL;
+          vec4 r = texture2D(relief, uv);
+          vec3 g = texture2D(grain, at / 300.).xyz;
+          vec2 slope = (r.xy - .502) * 2. + (g.xy - .502) * .75;
+          vec3 n = normalize(vec3(slope, 1.));
+
+          vec3 to = vec3(torch * WALL - at, 210. - r.z * 60.);
+          float d = length(to);
+          vec3 l = to / d;
+
+          // Walk toward the torch: anything taller on the way throws a shadow
+          float shadow = 0.;
+          vec2 stride = l.xy * 3.6;
+          float jitter = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+          float rise = l.z / max(length(l.xy), .12) * .0125;
+          for (int i = 1; i <= 14; i++) {
+            float k = float(i) - jitter;
+            float h = texture2D(relief, uv + stride * k / WALL).z;
+            shadow = max(shadow, (h - r.z - rise * k) * (1. - k / 16.));
+          }
+          shadow = 1. - .8 * smoothstep(.004, .10, shadow);
+
+          vec3 stone = pow(texture2D(wall, uv).rgb, vec3(2.2)) * (.8 + .4 * g.z);
+          float fall = 1. / (1. + pow(d / spread, 2.7));
+          float lit = max(dot(n, l), 0.) * shadow * fall;
+          vec3 warm = mix(vec3(1., .34, .10), vec3(1., .68, .38), clamp(fall * 1.25, 0., 1.));
+          vec3 half_ = normalize(l + vec3(0., 0., 1.));
+          float damp = pow(max(dot(n, half_), 0.), 26.) * .05 * fall * shadow;
+
+          vec3 c = stone * (warm * lit * 1.75 * power + vec3(.030, .027, .029) * (.5 + .5 * n.z - .35 * slope.y));
+          c += warm * damp * power;
+          c = c * (1. + c * .3) / (1. + c);
+          gl_FragColor = vec4(pow(c, vec3(1. / 2.2)), 1.);
+        }`;
+
+      function shader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const p = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(p);
+      gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+      const u = {};
+      ['wall', 'relief', 'grain', 'size', 'scale', 'shift', 'torch', 'power', 'spread']
+        .forEach((name) => { u[name] = gl.getUniformLocation(prog, name); });
+
+      function texture(slot, name, repeat) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            gl.activeTexture(gl.TEXTURE0 + slot);
+            gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+            gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+            const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, repeat ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+            if (repeat) gl.generateMipmap(gl.TEXTURE_2D);
+            gl.uniform1i(u[name], slot);
+            resolve();
+          };
+          img.onerror = reject;
+          img.src = 'assets/cave/' + name + '.webp';
         });
       }
 
-      hero.addEventListener('pointermove', (e) => moveTo(e.clientX, e.clientY));
-      hero.addEventListener('pointerdown', (e) => moveTo(e.clientX, e.clientY));
+      let quality = Math.min(window.devicePixelRatio || 1, 1.5);
+      let scale = [1, 1], shift = [0, 0];
+      let torch = [.69, .4], goal = [.69, .4], touched = false;
+      let ready = false, seen = true, frame = 0, last = 0, slow = 0;
 
-      // Light the torch once the page has painted
-      requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('lit')));
+      function fit() {
+        const w = hero.clientWidth, h = hero.clientHeight;
+        canvas.width = Math.round(w * quality);
+        canvas.height = Math.round(h * quality);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        // Same framing as background-size: cover. Tall screens look at the bison.
+        const shape = w / h, wall = 1.6;
+        scale = shape < wall ? [shape / wall, 1] : [1, wall / shape];
+        const tall = Math.min(Math.max((1.5 - shape) / .8, 0), 1);
+        const eye = .5 + .2 * tall;
+        shift = [Math.min(Math.max(eye - scale[0] / 2, 0), 1 - scale[0]), (1 - scale[1]) * .4];
+        if (!touched) { goal = shape < .8 ? [.56, .3] : [.69, .4]; torch = goal.slice(); }
+        wake();
+      }
+
+      function draw(now) {
+        frame = 0;
+        if (!ready || !seen) return;
+        const step = Math.min(now - last, 100);
+        const still = calm.matches;
+        if (!still && step < 15) { wake(); return; }
+        last = now;
+        // Slow computer? Draw fewer pixels.
+        slow = step > 45 && step < 100 ? slow + 1 : Math.max(slow - .5, 0);
+        if (slow > 20 && quality > .6) { quality *= .75; slow = 0; fit(); }
+
+        const t = now / 1000;
+        let to = goal;
+        if (!still && !touched) to = [goal[0] + .05 * Math.sin(t * .35), goal[1] + .07 * Math.sin(t * .27 + 1)];
+        const ease = still ? 1 : 1 - Math.exp(-step / 110);
+        torch = [torch[0] + (to[0] - torch[0]) * ease, torch[1] + (to[1] - torch[1]) * ease];
+        const flick = still ? 0 : .045 * Math.sin(t * 9.1) + .035 * Math.sin(t * 14.7 + 2) + .03 * Math.sin(t * 23.3 + .6);
+        gl.uniform2f(u.size, canvas.width, canvas.height);
+        gl.uniform2f(u.scale, scale[0], scale[1]);
+        gl.uniform2f(u.shift, shift[0], shift[1]);
+        gl.uniform2f(u.torch,
+          torch[0] * scale[0] + shift[0] + flick * .012,
+          torch[1] * scale[1] + shift[1] - flick * .03);
+        gl.uniform1f(u.power, 1 + flick);
+        gl.uniform1f(u.spread, 330 + 60 * flick);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        if (!still) wake();
+      }
+      function wake() { if (!frame && ready && seen) frame = requestAnimationFrame(draw); }
+
+      function moveTo(e) {
+        // Browsers can report a made-up 0,0 position before the mouse has moved
+        if (!e.clientX && !e.clientY) return;
+        const box = hero.getBoundingClientRect();
+        goal = [(e.clientX - box.left) / box.width, (e.clientY - box.top) / box.height];
+        touched = true;
+        wake();
+      }
+      hero.addEventListener('pointermove', moveTo);
+      hero.addEventListener('pointerdown', moveTo);
+      canvas.addEventListener('webglcontextlost', () => { ready = false; canvas.classList.remove('lit'); });
+      new ResizeObserver(fit).observe(hero);
+      new IntersectionObserver((list) => { seen = list[0].isIntersecting; wake(); }).observe(hero);
+
+      Promise.all([texture(0, 'wall'), texture(1, 'relief'), texture(2, 'grain', true)]).then(() => {
+        fit();
+        ready = true;
+        wake();
+        requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('lit')));
+      }).catch(() => {});
     })();
 
     /* ---------- Waitlist signup ---------- */
